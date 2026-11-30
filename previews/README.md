@@ -8,11 +8,65 @@
 
 [Browse all aircraft models previews](aircraft/README.md)
 
-## From the Ground Up
+## Cars and vehicles
 
-[![Sample from From the Ground Up](from-the-ground-up/menu-artwork-01.webp)](from-the-ground-up/README.md)
+[![Sample from Cars and vehicles](cars/cover.webp)](https://github.com/zuujis-cc0/free-game-assets-cars)
 
-[Browse all from the ground up previews](from-the-ground-up/README.md)
+[Every file in cars and vehicles](https://github.com/zuujis-cc0/free-game-assets-cars)
+
+## People and creatures
+
+[![Sample from People and creatures](people/cover.webp)](https://github.com/zuujis-cc0/free-game-assets-people)
+
+[Every file in people and creatures](https://github.com/zuujis-cc0/free-game-assets-people)
+
+## Buildings
+
+[![Sample from Buildings](buildings/cover.webp)](https://github.com/zuujis-cc0/free-game-assets-buildings)
+
+[Every file in buildings](https://github.com/zuujis-cc0/free-game-assets-buildings)
+
+## Nature
+
+[![Sample from Nature](nature/cover.webp)](https://github.com/zuujis-cc0/free-game-assets-nature)
+
+[Every file in nature](https://github.com/zuujis-cc0/free-game-assets-nature)
+
+## Props and items
+
+[![Sample from Props and items](props/cover.webp)](https://github.com/zuujis-cc0/free-game-assets-props)
+
+[Every file in props and items](https://github.com/zuujis-cc0/free-game-assets-props)
+
+## Space and sci-fi
+
+[![Sample from Space and sci-fi](space/cover.webp)](https://github.com/zuujis-cc0/free-game-assets-space)
+
+[Every file in space and sci-fi](https://github.com/zuujis-cc0/free-game-assets-space)
+
+## Backgrounds
+
+[![Sample from Backgrounds](backgrounds/cover.webp)](backgrounds/README.md)
+
+[Browse all backgrounds previews](backgrounds/README.md)
+
+## Effects
+
+[![Sample from Effects](effects/cover.webp)](effects/README.md)
+
+[Browse all effects previews](effects/README.md)
+
+## Icons
+
+[![Sample from Icons](icons/cover.webp)](icons/README.md)
+
+[Browse all icons previews](icons/README.md)
+
+## Game pieces and interface
+
+[![Sample from Game pieces and interface](game-pieces/cover.webp)](https://github.com/zuujis-cc0/free-game-assets-game-pieces)
+
+[Every file in game pieces and interface](https://github.com/zuujis-cc0/free-game-assets-game-pieces)
 
 ## Tarot artwork
 
@@ -20,27 +74,8 @@
 
 [Browse all tarot artwork previews](tarot/README.md)
 
-## Covenant Hall
+## Sound effects
 
-[![Sample from Covenant Hall](covenant-hall/source-keyframes-01.webp)](covenant-hall/README.md)
+[![Sample from Sound effects](sounds/cover.webp)](https://github.com/zuujis-cc0/free-game-assets-sounds)
 
-[Browse all covenant hall previews](covenant-hall/README.md)
-
-## Game icons
-
-[![Sample from Game icons](icons/individual-icons-01.webp)](icons/README.md)
-
-[Browse all game icons previews](icons/README.md)
-
-## Parallax backgrounds
-
-[![Sample from Parallax backgrounds](backgrounds/composited-scenes-01.webp)](backgrounds/README.md)
-
-[Browse all parallax backgrounds previews](backgrounds/README.md)
-
-## Pixel effects
-
-[![Sample from Pixel effects](effects/elements-01.webp)](effects/README.md)
-
-[Browse all pixel effects previews](effects/README.md)
-
+[Every file in sound effects](https://github.com/zuujis-cc0/free-game-assets-sounds)
