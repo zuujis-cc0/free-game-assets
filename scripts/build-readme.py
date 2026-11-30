@@ -16,24 +16,36 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OWNER = "zuujis-cc0"
 REPO_FILES = {"README.md", ".gitignore", "LICENSE", "CODE_OF_CONDUCT.md", "CONTRIBUTING.md", "SECURITY.md", "SUPPORT.md"}
-RELEASE = f"https://github.com/{OWNER}/free-game-assets/releases/download/v1.0.0"
+DOWNLOADS = f"https://github.com/{OWNER}/free-game-assets/releases/download"
 
-# slug, title, pack repository, ZIP name (v1.0.0 release), size, what it holds
+# slug, title, pack repository, release holding the ZIP, ZIP name, size, what it holds
 PACKS = [
-    ("aircraft", "Aircraft models", "free-game-assets-aircraft", "zuujis-aircraft-glb", "4.2 MB",
+    ("aircraft", "Aircraft models", "free-game-assets-aircraft", "v1.0.0", "zuujis-aircraft-glb", "4.2 MB",
      "24 self-contained 3D aircraft in binary glTF (GLB): airliners, business jets, fighters and classics. They open in Blender, three.js, Godot, Unity and anything else that reads GLB."),
-    ("from-the-ground-up", "From the Ground Up", "free-game-assets-from-the-ground-up", "zuujis-from-the-ground-up-2d", "12.4 MB",
-     "Painted city-builder art: buildings at several levels, people, props, interface icons and menu artwork."),
-    ("backgrounds", "Parallax backgrounds", "free-game-assets-backgrounds", "zuujis-parallax-backgrounds", "3.6 MB",
-     "Six layered parallax scenes (meadow, forest, desert, snow, city at night, alien planet) and transparent clouds."),
-    ("icons", "Game icons", "free-game-assets-icons", "zuujis-game-icons", "4.5 MB",
-     "128 inventory and interface icons: weapons, armour, potions, gems, food, tools, arrows. With a sprite atlas and editable vectors."),
-    ("effects", "Pixel effects", "free-game-assets-effects", "zuujis-pixel-effects", "165 KB",
-     "48 animated pixel effects as sprite strips: fire, ice, lightning, magic, explosions, impacts, smoke and splatters."),
-    ("covenant-hall", "Covenant Hall", "free-game-assets-covenant-hall", "zuujis-covenant-hall", "17 MB",
-     "30 painted building levels for a growing hall, and the four source keyframes they were made from."),
-    ("tarot", "Tarot artwork", "free-game-assets-tarot", "zuujis-tarot-art", "927 MB",
+    ("cars", "Cars and vehicles", "free-game-assets-cars", "v1.2.0", "zuujis-cars-and-vehicles", "2.9 MB",
+     "Six original 3D racing cars (GLB) with studio renders, and painted isometric vehicles: bus, tram, truck, tractor, boats, cargo bike and handcart."),
+    ("people", "People and creatures", "free-game-assets-people", "v1.2.0", "zuujis-people", "371 KB",
+     "Animated painted townspeople, and 16 px pixel heroes, monsters and creatures, each sheet with a file naming its frames."),
+    ("buildings", "Buildings", "free-game-assets-buildings", "v1.2.0", "zuujis-buildings", "26.6 MB",
+     "Painted isometric buildings: homes, shops, farms, works and public buildings at several levels, an animated windmill, landmarks, a stacking tower, a gothic guild hall at 30 upgrade levels, and pixel towers."),
+    ("nature", "Nature", "free-game-assets-nature", "v1.2.0", "zuujis-nature", "803 KB",
+     "Painted isometric trees, bushes and hedges in all four seasons, and 16 px terrain tiles."),
+    ("props", "Props and items", "free-game-assets-props", "v1.2.0", "zuujis-props", "105 KB",
+     "Painted street props (benches, bins, lamps, scaffolding, a crane and more) and 16 px pickups and items."),
+    ("space", "Space and sci-fi", "free-game-assets-space", "v1.2.0", "zuujis-space-and-sci-fi", "5.7 MB",
+     "A space shooter sprite atlas, nebula clouds and planets, three strategy-game factions with buildings, units and command icons (with editable vectors), and small pixel ships."),
+    ("backgrounds", "Backgrounds", "free-game-assets-backgrounds", "v1.2.0", "zuujis-parallax-backgrounds", "4.8 MB",
+     "Six layered parallax scenes (meadow, forest, desert, snow, city at night, alien planet), transparent clouds and three painted town panoramas."),
+    ("effects", "Effects", "free-game-assets-effects", "v1.2.0", "zuujis-pixel-effects", "234 KB",
+     "48 animated pixel effects as sprite strips (fire, ice, lightning, magic, explosions, impacts, smoke and splatters), painted smoke and sparks, and small 16 px effects."),
+    ("icons", "Icons", "free-game-assets-icons", "v1.2.0", "zuujis-game-icons", "4.7 MB",
+     "128 inventory and interface icons with a sprite atlas and editable vectors, and 60 painted icons for town-building games."),
+    ("game-pieces", "Game pieces and interface", "free-game-assets-game-pieces", "v1.2.0", "zuujis-game-pieces", "23 KB",
+     "16 px pixel sheets for puzzle, board and arcade games, interface panels and buttons, and a bitmap font."),
+    ("tarot", "Tarot artwork", "free-game-assets-tarot", "v1.0.0", "zuujis-tarot-art", "927 MB",
      "478 Tarot card images: full decks, alternate designs, and the Rider-Waite-Smith deck in two resolutions."),
+    ("sounds", "Sound effects", "free-game-assets-sounds", "v1.2.0", "zuujis-sound-effects", "233 KB",
+     "25 synthesized arcade and space sound effects (MP3): lasers, explosions, power-ups, warnings and menu sounds."),
 ]
 SCRIPTS_REPO = "zuujis-game-scripts"
 SCRIPTS_ZIP = f"https://github.com/{OWNER}/free-game-assets/releases/download/v1.1.0/zuujis-game-scripts.zip"
@@ -81,7 +93,7 @@ def file_list(repo, files):
 
 def previews(slug):
     folder = ROOT / "previews" / slug
-    return sorted(p.name for p in folder.glob("*.webp"))
+    return sorted((p.name for p in folder.glob("*.webp")), key=lambda name: (name != "cover.webp", name))
 
 
 def pictures(slug, names, width):
@@ -89,7 +101,11 @@ def pictures(slug, names, width):
                      for i, n in enumerate(names))
 
 
-def pack_section(slug, title, repo, zipname, size, about, files):
+def gallery(slug):
+    return (ROOT / "previews" / slug / "README.md").exists()
+
+
+def pack_section(slug, title, repo, release, zipname, size, about, files):
     sheets = previews(slug)
     first, rest = sheets[:1], sheets[1:]
     lines = [
@@ -97,8 +113,8 @@ def pack_section(slug, title, repo, zipname, size, about, files):
         "",
         about,
         "",
-        f"**[⬇ Download ZIP · {size}]({RELEASE}/{zipname}.zip)** · **[Every file: {repo}](https://github.com/{OWNER}/{repo})** · "
-        f"[Full preview gallery](previews/{slug}/README.md)",
+        f"**[⬇ Download ZIP · {size}]({DOWNLOADS}/{release}/{zipname}.zip)** · **[Every file: {repo}](https://github.com/{OWNER}/{repo})**"
+        + (f" · [Full preview gallery](previews/{slug}/README.md)" if gallery(slug) else ""),
         "",
         "<p>",
         pictures(slug, first, "70%"),
@@ -123,7 +139,7 @@ def aircraft_grid(repo, files):
         path = glbs.get(i)
         repo_link = f' · <a href="{blob(repo, path)}">in repo</a>' if path else ""
         cells.append(f'<td align="center"><img src="previews/aircraft/individual/{i}.webp" width="150" alt="{i}"><br>'
-                     f'<b>{i.upper()}</b><br><a href="{RELEASE}/{i}.glb">GLB</a>{repo_link}</td>')
+                     f'<b>{i.upper()}</b><br><a href="{DOWNLOADS}/v1.0.0/{i}.glb">GLB</a>{repo_link}</td>')
         if len(cells) == 6:
             rows.append("<tr>" + "".join(cells) + "</tr>")
             cells = []
@@ -169,17 +185,17 @@ def main():
     total = sum(len(v) for k, v in lists.items() if k != SCRIPTS_REPO)
     toc = " · ".join(f"[{title}](#{title.lower().replace(' ', '-')})" for _, title, *_ in PACKS)
     table = ["| Pack | Download | Every file | Previews |", "| --- | --- | --- | --- |"]
-    for slug, title, repo, zipname, size, about, in PACKS:
+    for slug, title, repo, release, zipname, size, about in PACKS:
         table.append(f"| **[{title}](#{title.lower().replace(' ', '-')})** · {len(lists[repo])} files | "
-                     f"[ZIP · {size}]({RELEASE}/{zipname}.zip) | [{repo}](https://github.com/{OWNER}/{repo}) | "
-                     f"[Gallery](previews/{slug}/README.md) |")
+                     f"[ZIP · {size}]({DOWNLOADS}/{release}/{zipname}.zip) | [{repo}](https://github.com/{OWNER}/{repo}) | "
+                     + (f"[Gallery](previews/{slug}/README.md) |" if gallery(slug) else f"[Preview](#{title.lower().replace(' ', '-')}) |"))
     table.append(f"| **[Game scripts and starters](#game-scripts-and-starters)** · {len(lists[SCRIPTS_REPO])} files | "
                  f"[ZIP · 38 MB]({SCRIPTS_ZIP}) | [{SCRIPTS_REPO}](https://github.com/{OWNER}/{SCRIPTS_REPO}) | "
                  f"[Starters](#game-scripts-and-starters) |")
     head = f"""<!-- Written by scripts/build-readme.py: edit that, not this file. -->
 # Zuujis free game assets
 
-**Public-domain (CC0) art, 3D models and game starters for your games.** Use them in commercial or personal projects,
+**Public-domain (CC0) art, 3D models, sounds and game starters for your games, sorted by what is in them.** Use them in commercial or personal projects,
 change them however you like, no credit required.
 
 <img src="preview-aircraft.png" width="98%" alt="Four aircraft from the 3D pack">
@@ -217,8 +233,8 @@ Using the assets in a project? [Tell us about it](https://github.com/{OWNER}/fre
 [CONTRIBUTING.md](CONTRIBUTING.md).
 """
     body = [head]
-    for slug, title, repo, zipname, size, about in PACKS:
-        body.append(pack_section(slug, title, repo, zipname, size, about, lists[repo]))
+    for slug, title, repo, release, zipname, size, about in PACKS:
+        body.append(pack_section(slug, title, repo, release, zipname, size, about, lists[repo]))
     body.append(scripts_section(lists[SCRIPTS_REPO]))
     body.append(tail)
     (ROOT / "README.md").write_text("\n".join(body))

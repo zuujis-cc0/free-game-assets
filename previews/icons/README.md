@@ -2,7 +2,7 @@
 
 128 inventory and interface icons, a sprite atlas (`sheet.png` + `sheet.json`) and editable vector sources.
 
-[Back to all packs](../../README.md) · [Download ZIP](https://github.com/zuujis-cc0/free-game-assets/releases/download/v1.0.0/zuujis-game-icons.zip) · [Every file](https://github.com/zuujis-cc0/free-game-assets-icons/blob/main/)
+[Back to all packs](../../README.md) · [Download ZIP](https://github.com/zuujis-cc0/free-game-assets/releases/download/v1.2.0/zuujis-game-icons.zip) · [Every file](https://github.com/zuujis-cc0/free-game-assets-icons/blob/main/)
 
 ## Icons 1–32
 
